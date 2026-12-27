@@ -8,7 +8,27 @@
     content="About Rodrigo Demarco: Data Analyst focused on data, SQL, BigQuery, programming, artificial intelligence and web projects."
   />
   <meta name="theme-color" content="#050816" />
+  <link rel="canonical" href="https://demarcopy.github.io/about.html" />
+  <meta property="og:title" content="About | Rodrigo Demarco" />
+  <meta property="og:description" content="Data Analyst in Montevideo focused on SQL, BigQuery, programming, AI and web projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://demarcopy.github.io/about.html" />
+  <meta property="og:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About | Rodrigo Demarco" />
+  <meta name="twitter:description" content="Data Analyst in Montevideo focused on SQL, BigQuery, programming, AI and web projects." />
+  <meta name="twitter:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
   <title>About | Rodrigo Demarco</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#eef7ff");
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
@@ -40,6 +60,22 @@
         I am Rodrigo Demarco, a Data Analyst based in Montevideo. I work with data, SQL, BigQuery,
         analysis and visualization to understand problems and turn information into clear decisions.
       </p>
+      <div class="action-row" aria-label="Resume PDF links">
+        <a
+          class="action-accent"
+          href="assets/Rodrigo-Demarco-CV-EN.pdf"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open Rodrigo Demarco CV in English (PDF)"
+        >CV (EN)</a>
+        <a
+          class="action-accent"
+          href="assets/Rodrigo-Demarco-CV-ES.pdf"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open Rodrigo Demarco CV in Spanish (PDF)"
+        >CV (ES)</a>
+      </div>
     </section>
 
     <section class="content-grid" aria-label="Professional profile">

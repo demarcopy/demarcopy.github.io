@@ -2,6 +2,7 @@
   --bg: #040711;
   --bg-2: #071324;
   --surface: rgba(9, 16, 31, 0.82);
+  --surface-end: rgba(12, 12, 26, 0.72);
   --surface-strong: rgba(7, 11, 22, 0.94);
   --cyan: #00f5ff;
   --magenta: #ff2bd6;
@@ -11,6 +12,9 @@
   --text: #f4f7fb;
   --muted: #a8b4c4;
   --line: rgba(0, 245, 255, 0.42);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(0, 245, 255, 0.055);
+  --heading-shadow: 0 0 22px rgba(0, 245, 255, 0.82), 2px 2px 0 rgba(255, 43, 214, 0.7);
   --shadow-cyan: rgba(0, 245, 255, 0.24);
   --shadow-magenta: rgba(255, 43, 214, 0.18);
   color-scheme: dark;
@@ -19,7 +23,8 @@
 :root[data-theme="light"] {
   --bg: #eef7ff;
   --bg-2: #f9fbff;
-  --surface: rgba(255, 255, 255, 0.84);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-end: rgba(235, 245, 255, 0.86);
   --surface-strong: rgba(255, 255, 255, 0.95);
   --cyan: #007c99;
   --magenta: #cc168b;
@@ -29,6 +34,9 @@
   --text: #101725;
   --muted: #465264;
   --line: rgba(0, 124, 153, 0.42);
+  --border-subtle: rgba(0, 124, 153, 0.22);
+  --grid-line: rgba(0, 124, 153, 0.085);
+  --heading-shadow: 0 0 16px rgba(0, 124, 153, 0.22), 2px 2px 0 rgba(204, 22, 139, 0.28);
   --shadow-cyan: rgba(0, 124, 153, 0.18);
   --shadow-magenta: rgba(204, 22, 139, 0.14);
   color-scheme: light;
@@ -73,8 +81,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(0, 245, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: linear-gradient(to bottom, #000 10%, transparent 85%);
 }
@@ -141,12 +149,27 @@ main,
 .status,
 h1,
 h2,
+h3,
 .hero-subtitle,
+.action-row a,
+.action-button,
 .project-link,
 .card-kicker,
 .project-meta,
 figcaption {
   font-family: "Orbitron", "Inter", sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .logo {
@@ -166,7 +189,7 @@ figcaption {
   align-items: center;
   gap: 8px;
   padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   background: rgba(3, 6, 14, 0.66);
   backdrop-filter: blur(12px);
 }
@@ -254,9 +277,9 @@ figcaption {
 
 .hero {
   width: min(1180px, calc(100% - 40px));
-  min-height: calc(100vh - 132px);
+  min-height: min(640px, calc(100vh - 180px));
   margin: 0 auto;
-  padding: 48px 0 70px;
+  padding: 36px 0 44px;
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(320px, 0.84fr);
   align-items: center;
@@ -264,12 +287,13 @@ figcaption {
 }
 
 .hero-content,
+.stack-section,
 .page-header,
 .info-card,
 .project-card,
 .hero-visual {
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, var(--surface), rgba(12, 12, 26, 0.72));
+  background: linear-gradient(145deg, var(--surface), var(--surface-end));
   box-shadow:
     0 0 28px var(--shadow-cyan),
     inset 0 0 28px var(--shadow-magenta);
@@ -303,9 +327,7 @@ h1 {
   font-size: clamp(2.7rem, 8vw, 5.7rem);
   line-height: 0.98;
   letter-spacing: 0;
-  text-shadow:
-    0 0 22px rgba(0, 245, 255, 0.82),
-    2px 2px 0 rgba(255, 43, 214, 0.7);
+  text-shadow: var(--heading-shadow);
 }
 
 .hero-subtitle {
@@ -318,6 +340,10 @@ h1 {
 .hero-subtitle span {
   color: var(--magenta);
   text-shadow: 0 0 14px var(--magenta);
+}
+
+:root[data-theme="light"] .hero-subtitle span {
+  text-shadow: 0 0 10px rgba(204, 22, 139, 0.24);
 }
 
 .hero-description,
@@ -371,6 +397,7 @@ h1 {
 }
 
 .action-row a,
+.action-button,
 .project-link {
   min-height: 44px;
   display: inline-flex;
@@ -383,11 +410,14 @@ h1 {
   text-decoration: none;
   font-size: 0.78rem;
   text-transform: uppercase;
-  transition: transform 160ms ease, color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  cursor: pointer;
+  transition: transform 160ms ease, color 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .action-row a:hover,
 .action-row a:focus-visible,
+.action-button:hover,
+.action-button:focus-visible,
 .project-link:hover,
 .project-link:focus-visible {
   color: var(--bg);
@@ -397,12 +427,36 @@ h1 {
   outline: none;
 }
 
+.action-button[data-copied="true"] {
+  color: var(--bg);
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 18px rgba(57, 255, 136, 0.35);
+}
+
+.action-row a.action-accent {
+  color: var(--magenta);
+  border-color: var(--magenta);
+  background: rgba(255, 43, 214, 0.08);
+}
+
+.action-row a.action-accent:hover,
+.action-row a.action-accent:focus-visible {
+  color: var(--bg);
+  background: var(--magenta);
+  box-shadow: 0 0 18px var(--shadow-magenta);
+}
+
 .hero-visual {
   position: relative;
   overflow: hidden;
   min-height: 480px;
   margin: 0;
   clip-path: polygon(9% 0, 100% 0, 100% 90%, 91% 100%, 0 100%, 0 10%);
+}
+
+.hero-visual picture {
+  display: contents;
 }
 
 .hero-backdrop {
@@ -465,6 +519,41 @@ figcaption {
   text-transform: uppercase;
 }
 
+.stack-section {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto 56px;
+  padding: clamp(24px, 4vw, 36px);
+  clip-path: polygon(0 0, 98% 0, 100% 14%, 100% 100%, 2% 100%, 0 86%);
+}
+
+.stack-header {
+  margin-bottom: 20px;
+}
+
+.stack-header h2 {
+  margin-bottom: 0;
+}
+
+.stack-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stack-group {
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 245, 255, 0.03);
+}
+
+:root[data-theme="light"] .stack-group {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.stack-group .tag-list {
+  margin: 0;
+}
+
 .page-shell {
   width: min(1080px, calc(100% - 40px));
   margin: 24px auto 76px;
@@ -509,7 +598,8 @@ figcaption {
   text-transform: uppercase;
 }
 
-h2 {
+h2,
+h3 {
   margin: 0 0 14px;
   color: var(--cyan);
   font-size: clamp(1.12rem, 2.5vw, 1.35rem);
@@ -560,6 +650,43 @@ h2 {
   margin-top: auto;
 }
 
+.github-section {
+  margin-top: 48px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+}
+
+.section-heading .project-link {
+  margin-top: 0;
+}
+
+.repo-card {
+  min-height: 270px;
+}
+
+.repo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.repo-actions .project-link {
+  margin-top: 0;
+}
+
 .site-footer {
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
@@ -570,7 +697,7 @@ h2 {
   flex-wrap: wrap;
   color: var(--muted);
   font-size: 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer span + span::before {
@@ -592,11 +719,16 @@ h2 {
   transform: translateX(-100%);
 }
 
+:root[data-theme="light"] .theme-wipe {
+  mix-blend-mode: multiply;
+}
+
 :root.theme-switching .theme-wipe {
   animation: theme-wipe 820ms cubic-bezier(0.75, 0, 0.2, 1);
 }
 
 :root.theme-switching .hero-content,
+:root.theme-switching .stack-section,
 :root.theme-switching .hero-visual,
 :root.theme-switching .page-header,
 :root.theme-switching .info-card,
@@ -695,12 +827,14 @@ h2 {
   }
 
   .hero,
+  .stack-section,
   .page-shell,
   .site-footer {
     width: min(100% - 28px, 520px);
   }
 
   .hero-content,
+  .stack-section,
   .page-header {
     clip-path: none;
   }
@@ -709,6 +843,7 @@ h2 {
     font-size: clamp(2.25rem, 13vw, 3.4rem);
   }
 
+  .stack-groups,
   .content-grid,
   .projects-grid {
     grid-template-columns: 1fr;

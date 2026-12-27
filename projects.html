@@ -8,7 +8,27 @@
     content="Projects by Rodrigo Demarco: quizzes, A/B testing, SQL, BigQuery and a cyberpunk portfolio."
   />
   <meta name="theme-color" content="#050816" />
+  <link rel="canonical" href="https://demarcopy.github.io/projects.html" />
+  <meta property="og:title" content="Projects | Rodrigo Demarco" />
+  <meta property="og:description" content="Projects by Rodrigo Demarco: quizzes, A/B testing, SQL, BigQuery and a cyberpunk portfolio." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://demarcopy.github.io/projects.html" />
+  <meta property="og:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projects | Rodrigo Demarco" />
+  <meta name="twitter:description" content="Projects by Rodrigo Demarco: quizzes, A/B testing, SQL, BigQuery and a cyberpunk portfolio." />
+  <meta name="twitter:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
   <title>Projects | Rodrigo Demarco</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#eef7ff");
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
@@ -111,8 +131,57 @@
           <li>CSS</li>
           <li>GitHub Pages</li>
         </ul>
-        <a class="project-link" href="#" aria-label="Open repo or demo placeholder for Cyberpunk Portfolio">Repo / Demo</a>
+        <a
+          class="project-link"
+          href="https://github.com/demarcopy/demarcopy.github.io"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open Cyberpunk Portfolio repository on GitHub"
+        >View Repo</a>
       </article>
+    </section>
+
+    <section
+      class="github-section"
+      aria-labelledby="github-repos-title"
+      data-github-repos="demarcopy"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="status" data-github-status>GITHUB FEED // @DEMARCOPY</p>
+          <h2 id="github-repos-title">Latest GitHub Repositories</h2>
+        </div>
+        <a
+          class="project-link"
+          href="https://github.com/demarcopy?tab=repositories"
+          target="_blank"
+          rel="noreferrer"
+        >All Repositories</a>
+      </div>
+
+      <div class="projects-grid github-grid" data-github-list>
+        <article class="project-card repo-card">
+          <div class="project-meta">
+            <span>REPO</span>
+            <span>GitHub</span>
+          </div>
+          <h3>demarcopy.github.io</h3>
+          <p>
+            Personal cyberpunk portfolio hosted on GitHub Pages with dark/light mode and optimized assets.
+          </p>
+          <ul class="tag-list" aria-label="Repository details">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <a
+            class="project-link"
+            href="https://github.com/demarcopy/demarcopy.github.io"
+            target="_blank"
+            rel="noreferrer"
+          >Open on GitHub</a>
+        </article>
+      </div>
     </section>
   </main>
 

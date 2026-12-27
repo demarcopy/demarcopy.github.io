@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Page not found on Rodrigo Demarco's portfolio." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#050816" />
+  <title>404 | Signal Lost | Rodrigo Demarco</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light") {
+        document.documentElement.dataset.theme = "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#eef7ff");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="/index.html" class="logo" aria-label="Go to home">R/D</a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/index.html">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/projects.html">Projects</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
+        <span class="toggle-orbit" aria-hidden="true"></span>
+        <span data-theme-label>Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-header error-panel" aria-labelledby="error-title">
+      <p class="status">ERROR 404 // SIGNAL LOST</p>
+      <h1 id="error-title">Node not found</h1>
+      <p>
+        The route you requested does not exist on this grid or was moved to another sector.
+      </p>
+      <div class="action-row" aria-label="Recovery links">
+        <a href="/index.html">Return to Home</a>
+        <a href="/projects.html">View Projects</a>
+        <a href="/about.html">About Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Rodrigo Demarco</span>
+    <span>Sector 404</span>
+    <span>Built with neon &amp; code</span>
+  </footer>
+  <div class="theme-wipe" aria-hidden="true"></div>
+  <script src="/script.js"></script>
+</body>
+</html>

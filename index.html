@@ -8,11 +8,30 @@
     content="Personal portfolio of Rodrigo Demarco, Data Analyst in Montevideo, Uruguay. Data, SQL, BigQuery, JavaScript, artificial intelligence and web projects."
   />
   <meta name="theme-color" content="#050816" />
+  <link rel="canonical" href="https://demarcopy.github.io/" />
   <meta property="og:title" content="Rodrigo Demarco | Cyberpunk Portfolio" />
   <meta property="og:description" content="Data Analyst by day, netrunner by night." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/cyberpunk-data-grid.png" />
+  <meta property="og:url" content="https://demarcopy.github.io/" />
+  <meta property="og:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="688" />
+  <meta property="og:image:alt" content="Cyberpunk data visualization overlooking Montevideo at night" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rodrigo Demarco | Cyberpunk Portfolio" />
+  <meta name="twitter:description" content="Data Analyst by day, netrunner by night." />
+  <meta name="twitter:image" content="https://demarcopy.github.io/assets/cyberpunk-data-grid.jpg" />
   <title>Rodrigo Demarco | Cyberpunk Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", "#eef7ff");
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
@@ -58,23 +77,97 @@
           <a href="https://github.com/demarcopy" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/rodrigo-demarco/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="mailto:demarcopy@gmail.com">Email</a>
+          <button
+            type="button"
+            class="action-button"
+            data-copy-email="demarcopy@gmail.com"
+            aria-label="Copy email address demarcopy@gmail.com"
+          >
+            Copy Email
+          </button>
+          <a
+            class="action-accent"
+            href="assets/Rodrigo-Demarco-CV-EN.pdf"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Rodrigo Demarco CV in English (PDF)"
+          >CV (EN)</a>
+          <a
+            class="action-accent"
+            href="assets/Rodrigo-Demarco-CV-ES.pdf"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Rodrigo Demarco CV in Spanish (PDF)"
+          >CV (ES)</a>
+          <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
         </div>
       </div>
 
       <figure class="hero-visual">
-        <img
-          class="hero-backdrop"
-          src="assets/cyberpunk-data-grid.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <img
-          class="profile-photo"
-          src="assets/fotoCV.jpg"
-          alt="Portrait of Rodrigo Demarco"
-        />
+        <picture>
+          <source srcset="assets/cyberpunk-data-grid.webp" type="image/webp" />
+          <img
+            class="hero-backdrop"
+            src="assets/cyberpunk-data-grid.jpg"
+            alt=""
+            width="1280"
+            height="688"
+            decoding="async"
+            aria-hidden="true"
+          />
+        </picture>
+        <picture>
+          <source srcset="assets/fotoCV.webp" type="image/webp" />
+          <img
+            class="profile-photo"
+            src="assets/fotoCV.jpg"
+            alt="Portrait of Rodrigo Demarco"
+            width="800"
+            height="800"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
         <figcaption>Built with neon &amp; code</figcaption>
       </figure>
+    </section>
+
+    <section class="stack-section" aria-labelledby="stack-title">
+      <div class="stack-header">
+        <p class="status">SYSTEM MODULES</p>
+        <h2 id="stack-title">Tech Stack</h2>
+      </div>
+      <div class="stack-groups">
+        <div class="stack-group">
+          <p class="card-kicker">DATA &amp; ANALYTICS</p>
+          <ul class="tag-list" aria-label="Data and analytics skills">
+            <li>SQL</li>
+            <li>BigQuery</li>
+            <li>Power BI</li>
+            <li>Tableau</li>
+            <li>Looker</li>
+            <li>Data Analysis</li>
+            <li>Statistics</li>
+            <li>A/B Testing</li>
+            <li>Visualization</li>
+            <li>Agile</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <p class="card-kicker">CODE &amp; AI</p>
+          <ul class="tag-list" aria-label="Programming and AI skills">
+            <li>Python</li>
+            <li>Java</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Streamlit</li>
+            <li>HTML5 &amp; CSS3</li>
+            <li>Bash</li>
+            <li>Git &amp; GitHub</li>
+            <li>AI Tools</li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
