@@ -6,10 +6,10 @@ Personal portfolio for Rodrigo Demarco with a cyberpunk/neon aesthetic. It is a 
 
 - `index.html`: Home page with intro, links, one-click copy email, hero visual and Tech Stack.
 - `about.html`: professional profile.
-- `projects.html`: curated project cards plus a live GitHub repositories feed (with static fallback).
+- `projects.html`: curated project cards.
 - `404.html`: custom GitHub Pages not-found page.
 - `styles.css`: global styles, responsive layout and neon theme (dark and light modes).
-- `script.js`: dark/light mode switch, clipboard email copy and GitHub API repository sync with session caching.
+- `script.js`: dark/light mode switch with browser persistence and one-click clipboard email copy.
 - `assets/`: optimized site images (WebP + JPG fallback), SVG favicon and bilingual CV PDFs (`Rodrigo-Demarco-CV-EN.pdf`, `Rodrigo-Demarco-CV-ES.pdf`).
 
 ## Edit Personal Data
@@ -71,4 +71,3 @@ GitHub Pages will publish the static files directly.
 - Optimized visual assets (`assets/cyberpunk-data-grid.webp` / `.jpg` and `assets/fotoCV.webp` / `.jpg`).
 - Dark mode by default and optional light mode with a cyberpunk transition and no flash on load.
 - One-click email copy with screen-reader feedback and Tech Stack showcase on the home page.
-- Live GitHub repositories sync on `projects.html` via the public GitHub API with session caching and static fallback.

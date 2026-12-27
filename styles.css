@@ -650,32 +650,6 @@ h3 {
   margin-top: auto;
 }
 
-.github-section {
-  margin-top: 48px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.section-heading h2 {
-  margin-bottom: 0;
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
-}
-
-.section-heading .project-link {
-  margin-top: 0;
-}
-
-.repo-card {
-  min-height: 270px;
-}
-
 .repo-actions {
   display: flex;
   flex-wrap: wrap;
